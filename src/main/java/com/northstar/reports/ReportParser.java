@@ -8,7 +8,7 @@ public class ReportParser {
 
     public ReportParser() {
         this.mapper = new ObjectMapper();
-        mapper.enableDefaultTyping();
+
     }
 
     // The JSON comes from the partner upload API.
