@@ -6,6 +6,6 @@ public class TemplateRenderer {
     // Templates may use ${date:yyyy-MM-dd} and other interpolator expressions.
     public String render(String template, String customerName) {
         return StringSubstitutor.createInterpolator()
-                .replace(template.replace("{customer}", customerName));
+                .replace(template).replace("{customer}", customerName);
     }
 }

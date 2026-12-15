@@ -12,4 +12,10 @@ class TemplateRendererTest {
 
         assertEquals("Hello Acme", rendered);
     }
+
+    @Test
+    void customerNameIsNeverInterpolated() {
+        String out = new TemplateRenderer().render("Hello {customer}", "${java:version}");
+        assertEquals("Hello ${java:version}", out);
+    }
 }

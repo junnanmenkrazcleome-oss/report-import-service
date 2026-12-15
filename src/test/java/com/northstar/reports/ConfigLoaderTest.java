@@ -15,4 +15,10 @@ class ConfigLoaderTest {
         assertEquals("Monthly Billing", config.getTitle());
         assertEquals(500, config.getMaxRows());
     }
+
+    @Test
+    void rejectsYamlThatNameAJavaClass() {
+        String yaml = "!!java.io/File [\"/tmp/x\"]";
+        assertThrows(org.yaml.snakeyaml.error.YAMLException.class, () -> new ConfigLoader().load(yaml));
+    }
 }
